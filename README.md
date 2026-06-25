@@ -1,1 +1,38 @@
-<img width="3210" height="1202" alt="SpotNoteLogo" src="https://github.com/user-attachments/assets/3ca848a6-3bb2-4fc7-898b-3a01faf5f318" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3ca848a6-3bb2-4fc7-898b-3a01faf5f318" alt="SpotNoteLogo" width="100%">
+</p>
+
+**SpotNote** — это современное мобильное приложение, позволяющее пользователям создавать заметки и привязывать их к конкретным геолокациям. Проект разработан с использованием передовых практик Android-разработки и строгого разделения ответственности.
+
+---
+
+##  Стек технологий & Инструменты
+
+*   **Language:** Kotlin
+*   **Architecture:** Clean Architecture + MVVM
+*   **DI Container:** Hilt
+*   **Asynchrony:** Kotlin Coroutines & Flow
+*   **Jetpack Components:** ViewModel, Navigation Component, Room (Local Data)
+*   **Services:** Yandex Map Kit 
+
+---
+
+## Архитектура проекта
+
+Приложение построено по принципам **Clean Architecture** с разделением на независимые слои, что обеспечивает высокую тестируемость, гибкость и масштабируемость кода.
+
+Внутренняя структура модулей выглядит следующим образом:
+
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/5deb5617-1590-46fb-843d-9f148e7dc8d3" alt="Project Structure" width="300">
+</p>
+
+### Описание слоев:
+
+*   **`data`** — содержит конкретную реализацию репозиториев (`repository`) и логику работы с локальным хранилищем (`local`).
+*   **`domain`** — бизнес-логика приложения. Включает в себя интерфейсы репозиториев (`repository`), бизнес-модели (`entity`) и сценарии использования (`usecase`). Абсолютно независимый слой.
+*   **`presentation`** — слой отображения (UI). Содержит экраны, элементы интерфейса (`ui`) и логику предоставления данных экрану (`viewmodel`).
+*   **`service`** — фоновые службы и системные сервисы. В данном случае — `location` для подписки на обновления координат и работы с гео-позицией.
+*   **`di`** — слой внедрения зависимостей (Dependency Injection), связывающий все компоненты приложения воедино.
+
+---
